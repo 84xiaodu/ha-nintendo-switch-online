@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nintendo Switch Online",
+        "description": "1. Open the login link below and sign in to your Nintendo Account:\n\n[Nintendo Account Login]({auth_url})\n\n2. Right-click (or long-press) the **Select this person** button and copy the link address (`npf71b963c1b7b6d119://auth#...`).\n\n3. Paste the copied link below and submit.",
+        "data": {
+          "redirect_url": "Copied redirect link (npf71b963c1b7b6d119://auth#...)",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Nintendo Switch Online",
+        "description": "Your Nintendo session expired. Open the link below, right-click **Select this person**, copy the link address, and paste it here:\n\n[Nintendo Account Login]({auth_url})",
+        "data": {
+          "redirect_url": "Copied redirect link (npf71b963c1b7b6d119://auth#...)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach Nintendo or the NSO encryption service. Please retry in a moment.",
+      "invalid_auth": "Invalid or expired login link. A fresh login link has been generated above—please open it again and copy a new link.",
+      "nsa_not_linked": "This Nintendo Account is not linked to a Nintendo Switch user.",
+      "unknown": "Unexpected error. Check Home Assistant logs for details."
+    },
+    "abort": {
+      "already_configured": "This Nintendo Switch account is already configured.",
+      "reauth_successful": "Re-authentication succeeded."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nintendo Switch Online Options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "create_friend_sensors": "Create individual binary sensors for each friend"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "playing": "Playing",
+          "online": "Online",
+          "inactive": "Inactive",
+          "offline": "Offline"
+        }
+      },
+      "current_game": {
+        "name": "Current game"
+      },
+      "online_friends": {
+        "name": "Online friends"
+      },
+      "play_log": {
+        "name": "Recent play log"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      }
+    }
+  }
+}

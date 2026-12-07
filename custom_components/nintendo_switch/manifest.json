@@ -1,0 +1,11 @@
+{
+  "domain": "nintendo_switch",
+  "name": "Nintendo Switch Online",
+  "codeowners": ["@84xiaodu"],
+  "config_flow": true,
+  "documentation": "https://github.com/84xiaodu/ha-nintendo-switch-online",
+  "issue_tracker": "https://github.com/84xiaodu/ha-nintendo-switch-online/issues",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "2.0.0"
+}

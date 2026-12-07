@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nintendo Switch Online",
+        "description": "1. 点击下方链接登录你的 Nintendo 账号：\n\n[打开 Nintendo 登录页]({auth_url})\n\n2. 登录后在「选择此人」红框按钮上**右键 → 复制链接地址**（以 `npf71b963c1b7b6d119://auth#...` 开头）。\n\n3. 将完整链接粘贴到下方输入框并提交（请使用本次弹窗的链接，勿复用旧链接）。",
+        "data": {
+          "redirect_url": "复制的回调链接（npf71b963c1b7b6d119://auth#...）",
+          "scan_interval": "轮询间隔（秒）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新授权 Nintendo Switch Online",
+        "description": "Nintendo 登录凭证已失效。请点击下方链接登录，右键复制「选择此人」按钮的链接地址并粘贴：\n\n[打开 Nintendo 登录页]({auth_url})",
+        "data": {
+          "redirect_url": "复制的回调链接（npf71b963c1b7b6d119://auth#...）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 Nintendo 或 NSO 加密服务，请稍后重试。",
+      "invalid_auth": "回调链接无效、已过期或与当前会话不匹配。上方已生成新的登录链接，请重新打开并复制后再提交。",
+      "nsa_not_linked": "该 Nintendo 账号尚未绑定 Nintendo Switch 主机用户。",
+      "unknown": "发生未知错误，请查看 Home Assistant 日志。"
+    },
+    "abort": {
+      "already_configured": "该 Nintendo Switch 账号已经添加过了。",
+      "reauth_successful": "重新授权成功。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nintendo Switch Online 选项",
+        "data": {
+          "scan_interval": "轮询间隔（秒）",
+          "create_friend_sensors": "为每位好友创建独立的在线状态实体"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "状态",
+        "state": {
+          "playing": "游玩中",
+          "online": "在线",
+          "inactive": "待机",
+          "offline": "离线"
+        }
+      },
+      "current_game": {
+        "name": "当前游玩"
+      },
+      "online_friends": {
+        "name": "在线好友"
+      },
+      "play_log": {
+        "name": "最近游玩"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "在线"
+      }
+    }
+  }
+}
